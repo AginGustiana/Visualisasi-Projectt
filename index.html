@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Visualisasi Data Interaktif - Supermarket Sales (Sample)</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary mb-3">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="#">DataViz Interaktif</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navmenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+  </div>
+</nav>
+
+<div class="container">
+  <h1 class="h4">Proyek Visualisasi Data Interaktif — Supermarket Sales (Sample)</h1>
+  <p>Website ini dibuat sebagai contoh tugas: memvisualisasikan dataset publik dalam bentuk interaktif. 
+  Terdapat 4 visualisasi (Bar, Line, Pie, Map) dan kontrol filter.</p>
+
+  <div class="row g-3 mb-3">
+    <div class="col-md-4">
+      <label for="branchSelect" class="form-label">Filter Cabang</label>
+      <select id="branchSelect" class="form-select">
+        <option value="All">Semua Cabang</option>
+      </select>
+    </div>
+    <div class="col-md-4">
+      <label for="dateFrom" class="form-label">Dari</label>
+      <input id="dateFrom" type="date" class="form-control">
+    </div>
+    <div class="col-md-4">
+      <label for="dateTo" class="form-label">Sampai</label>
+      <input id="dateTo" type="date" class="form-control">
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-lg-6 mb-4">
+      <div class="card">
+        <div class="card-body">
+          <h5 class="card-title">Penjualan per Kategori (Bar Chart)</h5>
+          <p class="small text-muted">Menampilkan total penjualan per kategori. Hover untuk detail. Pilih cabang dan rentang tanggal untuk memfilter.</p>
+          <div id="barChart"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-6 mb-4">
+      <div class="card">
+        <div class="card-body">
+          <h5 class="card-title">Tren Penjualan Per Tanggal (Line Chart)</h5>
+          <p class="small text-muted">Menampilkan total penjualan setiap tanggal pada rentang yang dipilih.</p>
+          <div id="lineChart"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-6 mb-4">
+      <div class="card">
+        <div class="card-body">
+          <h5 class="card-title">Proporsi Metode Pembayaran (Pie Chart)</h5>
+          <p class="small text-muted">Menampilkan persentase metode pembayaran (E-wallet / Cash / Credit Card).</p>
+          <div id="pieChart"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-6 mb-4">
+      <div class="card">
+        <div class="card-body">
+          <h5 class="card-title">Peta Interaktif Cabang</h5>
+          <p class="small text-muted">Klik marker untuk melihat total penjualan tiap cabang (filtered).</p>
+          <div id="map" style="height:360px;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="mt-4 mb-5">
+    <p class="small text-muted">Dataset contoh termasuk di file <code>data.csv</code>. Website responsif — cocok untuk mobile & desktop.</p>
+  </footer>
+</div>
+
+<script src="https://cdn.plot.ly/plotly-2.24.1.min.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="script.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
